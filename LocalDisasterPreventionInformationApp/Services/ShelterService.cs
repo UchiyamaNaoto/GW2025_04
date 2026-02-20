@@ -33,10 +33,11 @@ namespace LocalDisasterPreventionInformationApp.Services {
             if (root?.features == null)
                 return 0;
 
-            int count = 0;
+//            int count = 0;
+            var shelters = new List<Shelter>();
 
             foreach (var f in root.features) {
-                var address = f.properties.Address ?? "";
+//                var address = f.properties.Address ?? "";
 
                 var s = new Shelter {
                     ShelterId = f.properties.CommonID,
@@ -48,11 +49,12 @@ namespace LocalDisasterPreventionInformationApp.Services {
                     Latitude = f.geometry.coordinates[1],
                 };
 
-                await _db.SaveShelterAsync(s);
-                count++;
+                //await _db.SaveShelterAsync(s);
+                //count++;
             }
 
-            return count;
+            //return count;
+            return await _db.SaveSheltersAsync(shelters);
         }
 
         //都道府県を抽出

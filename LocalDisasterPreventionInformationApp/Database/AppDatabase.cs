@@ -158,6 +158,7 @@ namespace LocalDisasterPreventionInformationApp.Database {
             return await _db.UpdateAsync(existing);
         }
 
+
         //在庫一覧を取得
         public Task<List<Stock>> GetStocksAsync()
             => _db.Table<Stock>().ToListAsync();
@@ -172,6 +173,11 @@ namespace LocalDisasterPreventionInformationApp.Database {
         public Task<List<Shelter>> GetSheltersAsync()
             => _db.Table<Shelter>().ToListAsync();
 
+        //追加--------------------->
+        public Task<int> GetShelterCountAsync()
+            => _db.Table<Shelter>().CountAsync();
+        //<--------------------------
+
         public Task<Shelter> GetShelterAsync(string id)
             => _db.Table<Shelter>().Where(x => x.ShelterId == id).FirstOrDefaultAsync();
 
@@ -182,6 +188,29 @@ namespace LocalDisasterPreventionInformationApp.Database {
 
             return await _db.InsertAsync(item);
         }
+
+        //追加--------------------->
+        public async Task<int> SaveSheltersAsync(IEnumerable<Shelter> shelters) {
+            var shelterList = shelters?.ToList() ?? new List<Shelter>();
+            if (shelterList.Count == 0)
+                return 0;
+
+            var shelterIds = shelterList.Select(x => x.ShelterId).ToHashSet();
+            var existingShelters = await _db.Table<Shelter>().ToListAsync();
+            var existingIdSet = existingShelters
+                .Select(x => x.ShelterId)
+                .Where(id => shelterIds.Contains(id))
+                .ToHashSet();
+            var newShelters = shelterList.Where(x => !existingIdSet.Contains(x.ShelterId)).ToList();
+
+            if (newShelters.Count == 0)
+                return 0;
+
+            await _db.InsertAllAsync(newShelters, runInTransaction: true);
+            return newShelters.Count;
+        }
+
+        //<--------------------------
 
         public Task<int> DeleteShelterAsync(Shelter item)
             => _db.DeleteAsync(item);

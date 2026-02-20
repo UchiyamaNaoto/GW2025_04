@@ -85,14 +85,23 @@ public partial class StartupPage : ContentPage {
 
         // 避難所データ追加
         //Preferences.Set("ShelterDataLoaded", true);  //タブレット用
-        if (!Preferences.Get("ShelterDataLoaded",false)) {
+        //if (!Preferences.Get("ShelterDataLoaded",false)) {
+        
+        var shelterCount = await _db.GetShelterCountAsync();
+        var shelterDataLoaded = Preferences.Get("ShelterDataLoaded", false);
 
-            await Task.Run(async () => {
-                await _shelterService.FetchAndSaveShelterAsync();
-            });
-            Preferences.Set("ShelterDataLoaded", true);
+        //await Task.Run(async () => {
+        //        await _shelterService.FetchAndSaveShelterAsync();
+        //    });
+        //    Preferences.Set("ShelterDataLoaded", true);
+
+        if (!shelterDataLoaded || shelterCount == 0) {
+            await _shelterService.FetchAndSaveShelterAsync();
+            shelterCount = await _db.GetShelterCountAsync();
+            Preferences.Set("ShelterDataLoaded", shelterCount > 0);
         }
 
+    
         // 避難所データ読み込み
         sw.Restart();
         var shelters = await _db.GetSheltersAsync();
