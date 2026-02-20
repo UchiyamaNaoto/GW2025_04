@@ -1,0 +1,91 @@
+<ContentPage
+    x:Class="LocalDisasterPreventionInformationApp.Pages.Stock.ProductRegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:base="clr-namespace:LocalDisasterPreventionInformationApp.Pages.Base"
+    Shell.NavBarIsVisible="False">
+
+    <base:BasePage>
+        <base:BasePage.InnerContent>
+
+            <VerticalStackLayout Padding="20"
+                                 Spacing="15"
+                                 HorizontalOptions="Center">
+
+                <Grid ColumnDefinitions="120,Auto"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      ColumnSpacing="0"
+                      RowSpacing="20"
+                      HorizontalOptions="Center">
+
+                    <!-- 商品名 -->
+                    <Label Text="{Binding Stock_ProductName}"
+                           Grid.Row="0" Grid.Column="0"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="End"/>
+
+                    <Entry x:Name="ProductNameEntry"
+                           Grid.Row="0" Grid.Column="1"
+                           Placeholder="{Binding Stock_ProductName}"
+                           WidthRequest="200"/>
+
+                    <!-- 消費期限 -->
+                    <Label Text="{Binding Stock_Expire}"
+                           Grid.Row="1" Grid.Column="0"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="End"/>
+
+                    <Entry x:Name="ExpirationEntry"
+                           Grid.Row="1" Grid.Column="1"
+                           Placeholder="{Binding Stock_Expire}"
+                           WidthRequest="200"
+                           TextChanged="OnExpirationChanged"/>
+
+                    <!-- 数量 -->
+                    <Label Text="{Binding Stock_Quantity}"
+                           Grid.Row="2" Grid.Column="0"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="End"/>
+
+                    <Entry x:Name="QuantityEntry"
+                           Grid.Row="2" Grid.Column="1"
+                           Placeholder="{Binding Stock_Quantity}"
+                           WidthRequest="200"
+                           Keyboard="Numeric"
+                           TextChanged="OnQuantityChanged"/>
+
+                    <!-- カテゴリ -->
+                    <Label Text="{Binding Stock_Category}"
+                           Grid.Row="3" Grid.Column="0"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="End"/>
+
+                    <Picker x:Name="CategoryPicker"
+                            Grid.Row="3" Grid.Column="1"
+                            WidthRequest="200">
+                    </Picker>
+
+                </Grid>
+
+                <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+
+                    <!-- 戻るボタン -->
+                    <Button Text="{Binding Btn_Back}"
+                            BackgroundColor="#CCCCCC"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            WidthRequest="120"
+                            Clicked="OnBackClicked"/>
+
+                    <!-- 登録ボタン -->
+                    <Button Text="{Binding Btn_Register}"
+                            HorizontalOptions="Center"
+                            WidthRequest="120"
+                            Clicked="OnSubmitClicked"/>
+
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </base:BasePage.InnerContent>
+    </base:BasePage>
+</ContentPage>

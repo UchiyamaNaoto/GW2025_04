@@ -1,0 +1,214 @@
+<ContentPage
+    x:Class="LocalDisasterPreventionInformationApp.Pages.Setting.EditProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:base="clr-namespace:LocalDisasterPreventionInformationApp.Pages.Base"
+    Shell.NavBarIsVisible="False">
+
+    <base:BasePage>
+        <base:BasePage.InnerContent>
+            <Grid x:Name="Inner" RowDefinitions="*,Auto">
+
+                <ScrollView Grid.Row="0">
+                    <VerticalStackLayout Padding="20" Spacing="40">
+
+                        <!-- 情報一覧 -->
+                        <Grid WidthRequest="700"
+                              ColumnDefinitions="Auto,Auto,Auto,*,Auto"
+                              RowDefinitions="Auto,20,Auto,20,Auto,20,Auto,20,Auto,20,Auto">
+
+                            <!-- フリガナ -->
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="フリガナ"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" 
+                                   HorizontalOptions="Center"
+                                   Margin="0,0,0,-10"
+                                   VerticalOptions="End"/>
+
+                            <Label Grid.Row="0" Grid.Column="1"
+                                   Text=" ： "
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" 
+                                   Margin="0,0,0,-10"
+                                   VerticalOptions="End"/>
+
+                            <Entry x:Name="furiganaEntry"
+                                   Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="2"
+                                   Text="{Binding Furigana}"
+                                   FontSize="18"
+                                   TextColor="#000" 
+                                   Margin="0,0,0,-20"
+                                   VerticalOptions="End"/>
+
+                            <!-- 氏名 -->
+                            <Label Grid.Row="2" Grid.Column="0"
+                                   Text="氏名"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Grid.Row="2" Grid.Column="1"
+                                   Text=" ： "
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" />
+
+                            <Entry x:Name="nameEntry"
+                                   Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2"
+                                   Text="{Binding UserName}"
+                                   FontSize="26"
+                                   TextColor="#000" />
+
+                            <!-- 下線 -->
+                            <BoxView Grid.Row="3" Grid.ColumnSpan="4"
+                                     HeightRequest="2"
+                                     BackgroundColor="#bbb" />
+
+
+                            <!-- メールアドレス -->
+                            <Label Grid.Row="4" Grid.Column="0"
+                                   Text="メールアドレス"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Grid.Row="4" Grid.Column="1"
+                                   Text=" ： "
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" />
+
+                            <Entry x:Name="emailEntry"
+                                   Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2"
+                                   Text="{Binding Email}"
+                                   FontSize="26"
+                                   TextColor="#000" />
+
+                            <!-- 下線 -->
+                            <BoxView Grid.Row="5" Grid.ColumnSpan="4"
+                                     HeightRequest="2"
+                                     BackgroundColor="#bbb" />
+
+
+                            <!-- 電話番号 -->
+                            <Label Grid.Row="6" Grid.Column="0"
+                                   Text="電話番号"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" 
+                                   HorizontalOptions="Center"/>
+
+                            <Label Grid.Row="6" Grid.Column="1"
+                                   Text=" ： "
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" />
+
+                            <Entry x:Name="phoneEntry"
+                                   Grid.Row="6" Grid.Column="2" Grid.ColumnSpan="2"
+                                   Text="{Binding Phone}"
+                                   FontSize="26"
+                                   TextColor="#000" />
+
+                            <!-- 下線 -->
+                            <BoxView Grid.Row="7" Grid.ColumnSpan="4"
+                                     HeightRequest="2"
+                                     BackgroundColor="#bbb" />
+
+                            <VerticalStackLayout x:Name="AddressContainer"
+                                                 Grid.Row="11" Grid.ColumnSpan="5" Spacing="20">
+                                <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+
+                                    <!-- 住所 -->
+                                    <Label Grid.Column="0"
+                                       Text="住所"
+                                       FontSize="22"
+                                       FontAttributes="Bold"
+                                       TextColor="#333"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                                    <Label Grid.Column="1"
+                                       Text=" ： "
+                                       FontSize="22"
+                                       FontAttributes="Bold"
+                                       TextColor="#333" 
+                                       VerticalOptions="Center"/>
+
+                                    <Grid Grid.Column="2"
+                                          ColumnDefinitions="Auto,10,*"
+                                          VerticalOptions="Center">
+
+                                        <Entry x:Name="addressTypeEntry"
+                                       Grid.Column="0"
+                                       Text="{Binding AddressType}"
+                                       FontSize="26"
+                                       TextColor="#000"
+                                       WidthRequest="100"/>
+
+                                        <Entry x:Name="addressEntry"
+                                       Grid.Column="2"
+                                       Text="{Binding Address}"
+                                       FontSize="26"
+                                       TextColor="#000" />
+
+                                    </Grid>
+                                    
+                                    <!-- 住所追加ボタン -->
+                                    <Button Grid.Column="3"
+                                        Text="+"
+                                        FontSize="20"
+                                        BackgroundColor="#2196F3"
+                                        TextColor="White"
+                                        CornerRadius="10"
+                                        Margin="5,0,0,0"
+                                        Clicked="OnAddAddressClicked"/>
+                                </Grid>
+
+                                <BoxView HeightRequest="2"
+                                     BackgroundColor="#bbb"
+                                     HorizontalOptions="Fill"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <Grid Grid.Row="1"
+                      Padding="20"
+                      ColumnDefinitions="*,Auto,Auto,*">
+                    <!-- 破棄ボタン -->
+                    <Button
+                        Text="キャンセル"
+                        FontSize="20"
+                        BackgroundColor="#CCCCCC"
+                        TextColor="Black"
+                        Grid.Column="1"
+                        CornerRadius="10"
+                        WidthRequest="120"
+                        Margin="10,0"
+                        Clicked="OnBackClicked"/>
+
+                    <!-- 確定ボタン -->
+                    <Button
+                        Text="確定"
+                        FontSize="20"
+                        BackgroundColor="#2196F3"
+                        TextColor="White"
+                        Grid.Column="2"
+                        CornerRadius="10"
+                        WidthRequest="120"
+                        Margin="10,0"
+                        Clicked="OnSubmitClicked"/>
+                </Grid>
+            </Grid>
+        </base:BasePage.InnerContent>
+    </base:BasePage>
+</ContentPage>
